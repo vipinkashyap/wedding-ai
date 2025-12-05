@@ -24,6 +24,7 @@ image = (
         "opencv-python-headless",
         "boto3",
         "scikit-learn",
+        "fastapi[standard]"
     ])
 )
 
@@ -82,7 +83,8 @@ class AlbumProcessor:
         import numpy as np
         import cv2
         import torch
-        
+        import json
+
         # Tier configuration
         tier_config = {
             "basic": {"max_photos": 500, "selections": 50},
@@ -145,7 +147,7 @@ class AlbumProcessor:
         r2.put_object(
             Bucket=r2_bucket,
             Key=results_key,
-            Body=str(results).encode(),
+            Body=json.dumps(results),
             ContentType="application/json",
         )
         
@@ -229,15 +231,15 @@ class AlbumProcessor:
         for photo in scored_photos[:num_select]:
             selected.append({
                 "key": photo["key"],
-                "score": photo["total_score"],
+                "score": float(photo["total_score"]),
             })
             
         return selected
 
 
 # Webhook endpoint for triggering jobs
-@app.function(secrets=[r2_secret])
-@modal.web_endpoint(method="POST")
+@app.function(image=image, secrets=[r2_secret])
+@modal.fastapi_endpoint(method="POST")
 def process_webhook(data: dict):
     """HTTP endpoint to trigger album processing."""
     processor = AlbumProcessor()
@@ -250,10 +252,10 @@ def process_webhook(data: dict):
     )
     
     # TODO: Call callback URL with results
-    callback_url = data.get("callbackUrl")
-    if callback_url:
-        import requests
-        requests.post(callback_url, json=result)
+    # callback_url = data.get("callbackUrl")
+    # if callback_url:
+    #     import requests
+    #     requests.post(callback_url, json=result)
     
     return {"status": "complete", "result": result}
 
