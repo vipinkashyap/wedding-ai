@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: #FDF8F3;
+  color: #2D2D2D;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom selection color */
+::selection {
+  background-color: #E8C4C4;
+  color: #2D2D2D;
+}
+
+/* Hide scrollbar but keep functionality */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Drag and drop zone styles */
+.drop-zone {
+  @apply border-2 border-dashed border-rose/40 rounded-2xl transition-all duration-300;
+}
+
+.drop-zone.active {
+  @apply border-wine bg-champagne/50 scale-[1.02];
+}
+
+/* Photo grid masonry effect */
+.photo-grid {
+  columns: 2;
+  column-gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .photo-grid {
+    columns: 3;
+  }
+}
+
+@media (min-width: 1024px) {
+  .photo-grid {
+    columns: 4;
+  }
+}
+
+.photo-grid > * {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+
+/* Loading shimmer */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    #F7E7CE 25%,
+    #FDF8F3 50%,
+    #F7E7CE 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}

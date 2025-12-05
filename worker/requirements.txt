@@ -1,0 +1,10 @@
+modal
+torch
+torchvision
+transformers
+pillow
+numpy
+opencv-python-headless
+boto3
+scikit-learn
+requests
